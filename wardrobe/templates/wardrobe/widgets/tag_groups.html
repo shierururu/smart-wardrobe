@@ -1,6 +1,49 @@
-{% for group in groups %} {% if group.additional %}
-{{ group.name }}
-{% endif %} {% empty %}
-Выберите подкатегорию вещи, чтобы увидеть доступные теги.
+<div class="tag-groups"
+     {% if widget.attrs.id %}id="{{ widget.attrs.id }}"{% endif %}>
 
-{% endfor %}
+    {% for group in groups %}
+
+        {% if group.additional %}
+            <details class="tag-group-extra"{% if group.selected %} open{% endif %}>
+                <summary>{{ group.name }}</summary>
+        {% endif %}
+
+        <fieldset>
+            <legend>{{ group.name }}</legend>
+
+            {% if group.single %}
+                <label>
+                    <input type="radio"
+                           name="{{ group.field_name }}"
+                           value=""
+                           {% if not group.selected %}checked{% endif %}>
+                    Не указывать
+                </label>
+            {% endif %}
+
+            {% for option in group.options %}
+                <label>
+                    <input
+                        {% if group.single %}
+                            type="radio"
+                            name="{{ group.field_name }}"
+                        {% else %}
+                            type="checkbox"
+                            name="{{ widget.name }}"
+                        {% endif %}
+                        value="{{ option.tag.pk }}"{% if option.checked %} checked{% endif %}>
+
+                    {{ option.tag.name }}
+                </label>
+            {% endfor %}
+        </fieldset>
+
+        {% if group.additional %}
+            </details>
+        {% endif %}
+
+    {% empty %}
+        <p>Выберите подкатегорию вещи, чтобы увидеть доступные теги.</p>
+    {% endfor %}
+
+</div>
