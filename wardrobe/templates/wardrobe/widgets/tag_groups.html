@@ -1,0 +1,6 @@
+{% for group in groups %} {% if group.additional %}
+{{ group.name }}
+{% endif %} {% empty %}
+Выберите подкатегорию вещи, чтобы увидеть доступные теги.
+
+{% endfor %}
